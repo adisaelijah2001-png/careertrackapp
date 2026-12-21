@@ -1,4 +1,3 @@
-
 import { Routes, Route } from 'react-router-dom'
 import Sidebar from './components/sidebar'
 import { BriefcaseBusiness, Send, CalendarCheck, Trophy, } from 'lucide-react'
@@ -6,16 +5,16 @@ import StatCard from './components/StatCard'
 import RecentApplications from './components/RecentApplications'
 import ApplicationProgress from './components/ApplicationProgress'
 import Applications from './pages/Applications'
-import ApplicationForm from './components/ApplicationForm'
+
 function App() {
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-slate-50 sm:flex-row">
 
       {/* Sidebar */}
       <Sidebar />
 
       {/* Main Content */}
-      <main className="flex-1 p-8">
+      <main className="min-w-0 flex-1 p-4 sm:p-8">
         <Routes>
           
 <Route
@@ -67,8 +66,6 @@ function App() {
       </div>
       <RecentApplications />
       <ApplicationProgress />
-      <Applications />
-      <ApplicationForm />
     </div>
   }
 />
