@@ -1,6 +1,6 @@
 
 import { MoreHorizontal } from 'lucide-react'
-
+import { Link } from 'react-router-dom'
 function RecentApplications() {
   const applications = [
     {
@@ -52,7 +52,12 @@ function RecentApplications() {
         </div>
 
         <button className="text-sm font-medium text-blue-600 hover:text-blue-700">
-          View All
+         <Link
+  to="/applications"
+  className="text-sm font-medium text-blue-600 hover:text-blue-700"
+>
+  View All
+</Link>
         </button>
       </div>
 
