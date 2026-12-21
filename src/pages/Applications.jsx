@@ -1,13 +1,51 @@
 import { Plus, Search } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ApplicationForm from '../components/ApplicationForm'
 import ApplicationList from '../components/ApplicationList'
 
+const STORAGE_KEY = 'careertrack-applications'
+
+function loadApplications() {
+  try {
+    const savedApplications = localStorage.getItem(STORAGE_KEY)
+
+    if (!savedApplications) {
+      return []
+    }
+
+    const parsedApplications = JSON.parse(savedApplications)
+
+    if (!Array.isArray(parsedApplications)) {
+      return []
+    }
+
+    return parsedApplications.filter((application) =>
+      application &&
+      typeof application.id !== 'undefined' &&
+      typeof application.company === 'string' &&
+      typeof application.role === 'string' &&
+      typeof application.date === 'string' &&
+      ['Applied', 'Interview', 'Offer', 'Rejected'].includes(application.status),
+    )
+  } catch (error) {
+    console.error('Could not load saved applications:', error)
+    return []
+  }
+}
+
 function Applications() {
   const [showForm, setShowForm] = useState(false)
-  const [applications, setApplications] = useState([])
+  const [applications, setApplications] = useState(loadApplications)
   const [searchText, setSearchText] = useState('')
   const [statusFilter, setStatusFilter] = useState('All')
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(applications))
+    } catch (error) {
+      console.error('Could not save applications:', error)
+    }
+  }, [applications])
 
   function handleAddApplication(newApplication) {
     setApplications((previousApplications) => [
