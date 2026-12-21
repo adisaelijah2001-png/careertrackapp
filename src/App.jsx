@@ -4,6 +4,7 @@ import Sidebar from './components/sidebar'
 import { BriefcaseBusiness, Send, CalendarCheck, Trophy, } from 'lucide-react'
 import StatCard from './components/StatCard'
 import RecentApplications from './components/RecentApplications'
+import ApplicationProgress from './components/ApplicationProgress'
 
 function App() {
   return (
@@ -64,6 +65,7 @@ function App() {
 
       </div>
       <RecentApplications />
+      <ApplicationProgress />
     </div>
   }
 />
