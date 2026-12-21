@@ -5,7 +5,8 @@ import { BriefcaseBusiness, Send, CalendarCheck, Trophy, } from 'lucide-react'
 import StatCard from './components/StatCard'
 import RecentApplications from './components/RecentApplications'
 import ApplicationProgress from './components/ApplicationProgress'
-
+import Applications from './pages/Applications'
+import ApplicationForm from './components/ApplicationForm'
 function App() {
   return (
     <div className="flex min-h-screen bg-slate-50">
@@ -66,10 +67,12 @@ function App() {
       </div>
       <RecentApplications />
       <ApplicationProgress />
+      <Applications />
+      <ApplicationForm />
     </div>
   }
 />
-          <Route path="/applications" element={<h1>My Applications</h1>} />
+          <Route path="/applications" element={<Applications />} />
           <Route path="/interviews" element={<h1>Interview Calendar</h1>} />
           <Route path="/kanban" element={<h1>Kanban Board</h1>} />
           <Route path="/analytics" element={<h1>Analytics</h1>} />
