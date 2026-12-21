@@ -1,14 +1,9 @@
 
 import { Routes, Route } from 'react-router-dom'
 import Sidebar from './components/sidebar'
-import {
-  BriefcaseBusiness,
-  Send,
-  CalendarCheck,
-  Trophy,
-} from 'lucide-react'
-
+import { BriefcaseBusiness, Send, CalendarCheck, Trophy, } from 'lucide-react'
 import StatCard from './components/StatCard'
+import RecentApplications from './components/RecentApplications'
 
 function App() {
   return (
@@ -68,6 +63,7 @@ function App() {
         />
 
       </div>
+      <RecentApplications />
     </div>
   }
 />
