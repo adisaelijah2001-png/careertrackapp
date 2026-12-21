@@ -1,12 +1,25 @@
 import { Routes, Route } from 'react-router-dom'
 import Sidebar from './components/sidebar'
-import { BriefcaseBusiness, Send, CalendarCheck, Trophy, } from 'lucide-react'
+import { BriefcaseBusiness, Send, CalendarCheck, Trophy, CircleX } from 'lucide-react'
 import StatCard from './components/StatCard'
 import RecentApplications from './components/RecentApplications'
 import ApplicationProgress from './components/ApplicationProgress'
 import Applications from './pages/Applications'
+import InterviewCalendar from './pages/InterviewCalendar'
+import useApplications from './hooks/useApplications'
+import useInterviews from './hooks/useInterviews'
 
 function App() {
+  const { applications, addApplication, deleteApplication } = useApplications()
+  const { interviews, addInterview, editInterview, cancelInterview } = useInterviews()
+
+  const statusCounts = {
+    Applied: applications.filter((application) => application.status === 'Applied').length,
+    Interview: applications.filter((application) => application.status === 'Interview').length,
+    Offer: applications.filter((application) => application.status === 'Offer').length,
+    Rejected: applications.filter((application) => application.status === 'Rejected').length,
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 sm:flex-row">
 
@@ -33,44 +46,71 @@ function App() {
       </div>
 
       {/* Statistics Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-5">
 
         <StatCard
           title="Total Applications"
-          value="24"
+          value={applications.length}
           subtitle="Your total job applications"
           icon={BriefcaseBusiness}
         />
 
         <StatCard
           title="Applied"
-          value="15"
+          value={statusCounts.Applied}
           subtitle="Applications submitted"
           icon={Send}
         />
 
         <StatCard
           title="Interviews"
-          value="5"
+          value={statusCounts.Interview}
           subtitle="Interviews scheduled"
           icon={CalendarCheck}
         />
 
         <StatCard
           title="Offers"
-          value="2"
+          value={statusCounts.Offer}
           subtitle="Offers received"
           icon={Trophy}
         />
 
+        <StatCard
+          title="Rejected"
+          value={statusCounts.Rejected}
+          subtitle="Applications rejected"
+          icon={CircleX}
+        />
+
       </div>
-      <RecentApplications />
-      <ApplicationProgress />
+      <RecentApplications applications={applications} />
+      <ApplicationProgress applications={applications} />
     </div>
   }
 />
-          <Route path="/applications" element={<Applications />} />
-          <Route path="/interviews" element={<h1>Interview Calendar</h1>} />
+          <Route
+            path="/applications"
+            element={
+              <Applications
+                applications={applications}
+                addApplication={addApplication}
+                deleteApplication={deleteApplication}
+              />
+            }
+          />
+          <Route
+            path="/interviews"
+            element={
+              <InterviewCalendar
+                applications={applications}
+                interviews={interviews}
+                addInterview={addInterview}
+                editInterview={editInterview}
+                cancelInterview={cancelInterview}
+              />
+            }
+          />
           <Route path="/kanban" element={<h1>Kanban Board</h1>} />
           <Route path="/analytics" element={<h1>Analytics</h1>} />
           <Route path="/reminders" element={<h1>Reminders</h1>} />
